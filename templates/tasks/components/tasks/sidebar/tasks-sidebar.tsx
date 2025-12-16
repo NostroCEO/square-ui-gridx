@@ -32,20 +32,14 @@ import { currentUser } from "@/mock-data/users";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
+import { usePathname } from "next/navigation";
+
 const menuItems = [
-  { id: "ai-assistant", label: "AI Assistant", icon: IconWand },
-  { id: "dashboard", label: "Dashboard", icon: IconLayoutGrid },
-  { id: "leads", label: "Leads", icon: IconChartAreaLine },
-  { id: "emails", label: "Emails", icon: IconMail },
-  { id: "calendar", label: "Calendar", icon: IconCalendarEvent },
-  {
-    id: "tasks",
-    label: "Tasks",
-    icon: IconNote,
-    isActive: true,
-    hasChevron: true,
-  },
-  { id: "contacts", label: "Contacts", icon: IconUserCircle },
+  { id: "dashboard", label: "Dashboard", icon: IconLayoutGrid, href: "/dashboard" },
+  { id: "tasks", label: "Tasks", icon: IconNote, href: "/", hasChevron: true },
+  { id: "projects", label: "Projects", icon: IconChartAreaLine, href: "/projects" },
+  { id: "calendar", label: "Calendar", icon: IconCalendarEvent, href: "/calendar" },
+  { id: "management", label: "Management", icon: IconUsers, href: "/management" },
 ];
 
 const bottomItems = [
@@ -54,6 +48,7 @@ const bottomItems = [
 ];
 
 export function TasksSidebar() {
+  const pathname = usePathname();
   return (
     <Sidebar className="border-r border-border">
       <SidebarHeader className="p-5">
@@ -90,17 +85,19 @@ export function TasksSidebar() {
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
-                    className={`h-[38px] px-2.5 ${
-                      item.isActive
-                        ? "bg-background border border-border text-foreground hover:bg-background/50 hover:text-foreground"
-                        : ""
-                    }`}
+                    asChild
+                    className={`h-[38px] px-2.5 ${pathname === item.href
+                      ? "bg-background border border-border text-foreground hover:bg-background/50 hover:text-foreground"
+                      : ""
+                      }`}
                   >
-                    <item.icon className="size-5" />
-                    <span className="text-xs">{item.label}</span>
-                    {item.hasChevron && (
-                      <IconChevronRight className="ml-auto size-4" />
-                    )}
+                    <Link href={item.href}>
+                      <item.icon className="size-5" />
+                      <span className="text-xs">{item.label}</span>
+                      {item.hasChevron && (
+                        <IconChevronRight className="ml-auto size-4" />
+                      )}
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
